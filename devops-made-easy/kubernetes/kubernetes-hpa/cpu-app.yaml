@@ -1,0 +1,54 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: cpu-app
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: cpu-app
+  template:
+    metadata:
+      labels:
+        app: cpu-app
+    spec:
+      containers:
+        - name: app
+          image: python:3.15-alpine
+          command: ["python", "-c"]
+          args:
+            - |
+              from http.server import BaseHTTPRequestHandler, HTTPServer
+              class Handler(BaseHTTPRequestHandler):
+                  def do_GET(self):
+                      total = sum(i * i for i in range(200000))
+                      self.send_response(200)
+                      self.end_headers()
+                      self.wfile.write(f"ok {total}\n".encode())
+                  def log_message(self, *args):
+                      pass
+              HTTPServer(("", 8080), Handler).serve_forever()
+          ports:
+            - containerPort: 8080
+          readinessProbe:
+            tcpSocket:
+              port: 8080
+            periodSeconds: 2
+          resources:
+            requests:
+              cpu: 50m
+              memory: 32Mi
+            limits:
+              cpu: 500m
+              memory: 64Mi
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: cpu-app
+spec:
+  selector:
+    app: cpu-app
+  ports:
+    - port: 80
+      targetPort: 8080

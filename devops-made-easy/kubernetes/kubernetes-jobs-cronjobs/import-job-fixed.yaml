@@ -1,0 +1,28 @@
+apiVersion: batch/v1
+kind: Job
+metadata:
+  name: import
+spec:
+  backoffLimit: 2
+  template:
+    spec:
+      restartPolicy: Never
+      containers:
+        - name: import
+          image: busybox:1.38
+          command: ["sh", "-c"]
+          args:
+            - |
+              echo "import: reading /input/orders.csv"
+              if [ ! -f /input/orders.csv ]; then
+                echo "import: /input/orders.csv not found"
+                exit 1
+              fi
+              echo "import: $(wc -l < /input/orders.csv) lines imported"
+          volumeMounts:
+            - name: input
+              mountPath: /input
+      volumes:
+        - name: input
+          configMap:
+            name: orders

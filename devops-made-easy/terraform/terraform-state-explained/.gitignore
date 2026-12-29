@@ -1,0 +1,8 @@
+# Local Terraform folders and state
+.terraform/
+*.tfstate
+*.tfstate.*
+
+# Saved plans can contain secrets too
+tfplan
+*.tfplan

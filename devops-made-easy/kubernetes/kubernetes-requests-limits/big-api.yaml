@@ -1,0 +1,24 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: big-api
+spec:
+  replicas: 3
+  selector:
+    matchLabels:
+      app: big-api
+  template:
+    metadata:
+      labels:
+        app: big-api
+    spec:
+      containers:
+        - name: app
+          image: busybox:1.38
+          command: ["sleep", "3600"]
+          resources:
+            requests:
+              cpu: "6"
+              memory: "128Mi"
+            limits:
+              memory: "128Mi"

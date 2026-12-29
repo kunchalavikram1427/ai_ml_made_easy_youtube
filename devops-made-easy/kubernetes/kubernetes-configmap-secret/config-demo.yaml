@@ -1,0 +1,49 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: config-demo
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: config-demo
+  template:
+    metadata:
+      labels:
+        app: config-demo
+    spec:
+      containers:
+        - name: app
+          image: busybox:1.38
+          command: ["sh", "-c"]
+          args:
+            - |
+              while true; do
+                echo "$(date +%T) env=$GREETING file=$(cat /etc/app/GREETING)"
+                sleep 10
+              done
+          env:
+            - name: GREETING
+              valueFrom:
+                configMapKeyRef:
+                  name: app-config
+                  key: GREETING
+            - name: DB_PASSWORD
+              valueFrom:
+                secretKeyRef:
+                  name: db-credentials
+                  key: password
+          volumeMounts:
+            - name: config
+              mountPath: /etc/app
+              readOnly: true
+            - name: secret
+              mountPath: /etc/secret
+              readOnly: true
+      volumes:
+        - name: config
+          configMap:
+            name: app-config
+        - name: secret
+          secret:
+            secretName: db-credentials

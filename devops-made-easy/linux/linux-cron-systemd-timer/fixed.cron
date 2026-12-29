@@ -1,0 +1,4 @@
+PATH=/opt/dme/bin:/usr/local/bin:/usr/bin:/bin
+* * * * * disk-report.sh >> /var/log/disk-report.log 2>&1
+* * * * * dme-hello >> /var/log/path-test.log 2>&1
+* * * * * date +\%H:\%M >> /var/log/date-test.log 2>&1

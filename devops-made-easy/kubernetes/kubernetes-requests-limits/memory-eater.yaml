@@ -1,0 +1,22 @@
+apiVersion: v1
+kind: Pod
+metadata:
+  name: memory-eater
+spec:
+  containers:
+    - name: eater
+      image: busybox:1.38
+      command: ["sh", "-c"]
+      args:
+        - |
+          echo "loading 100 MB into memory"
+          head -c 100000000 /dev/zero | tail > /dev/null
+          echo "loaded"
+          sleep 3600
+      resources:
+        requests:
+          memory: "64Mi"
+          cpu: "100m"
+        limits:
+          memory: "64Mi"
+          cpu: "100m"

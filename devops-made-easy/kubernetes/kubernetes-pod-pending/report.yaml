@@ -1,0 +1,9 @@
+apiVersion: v1
+kind: Pod
+metadata:
+  name: report
+spec:
+  containers:
+    - name: report
+      image: busybox:1.38
+      command: ["sh", "-c", "echo report started; sleep 3600"]

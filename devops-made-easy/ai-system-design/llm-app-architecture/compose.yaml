@@ -1,0 +1,59 @@
+name: dme-aisd
+
+services:
+  ollama:
+    image: ollama/ollama:0.40.26
+    cpus: 1
+    environment:
+      LLAMA_ARG_THREADS: "1"
+      OLLAMA_MAX_LOADED_MODELS: ${OLLAMA_MAX_LOADED_MODELS:-3}
+    volumes:
+      - models:/root/.ollama
+
+  db:
+    image: pgvector/pgvector:1.0.0-pg19
+    environment:
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?set it in .env}
+    volumes:
+      - pgdata:/var/lib/postgresql
+    healthcheck:
+      test: ["CMD", "pg_isready", "-U", "postgres"]
+      interval: 2s
+      retries: 15
+
+  cache:
+    image: redis:8.12.2
+
+  jaeger:
+    image: jaegertracing/jaeger:2.23.0
+    ports:
+      - "127.0.0.1:16686:16686"
+
+  app:
+    build: ./app
+    cpus: 1
+    ports:
+      - "127.0.0.1:8000:8000"
+    environment:
+      OLLAMA_URL: http://ollama:11434
+      DATABASE_URL: postgresql://postgres:${POSTGRES_PASSWORD}@db:5432/postgres
+      REDIS_URL: redis://cache:6379
+      OTEL_SERVICE_NAME: ask-api
+      OTEL_EXPORTER_OTLP_ENDPOINT: http://jaeger:4318
+      TOP_K: ${TOP_K:-3}
+      MAX_TOKENS: ${MAX_TOKENS:-120}
+      TEMPERATURE: ${TEMPERATURE:-0}
+      SEED: ${SEED:-7}
+      MAX_INFLIGHT: ${MAX_INFLIGHT:-0}
+      MODEL_TIMEOUT_S: ${MODEL_TIMEOUT_S:-60}
+    volumes:
+      - ./app:/app
+    depends_on:
+      db:
+        condition: service_healthy
+
+volumes:
+  models:
+    external: true
+    name: ${OLLAMA_MODELS_VOLUME:-dme-ai-ollama-models}
+  pgdata:

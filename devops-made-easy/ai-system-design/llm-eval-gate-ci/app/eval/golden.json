@@ -1,0 +1,22 @@
+[
+ {"id": "g01", "question": "Which port does checkout-api listen on?", "must_include": ["8443"]},
+ {"id": "g02", "question": "nginx says upstream timed out on /pay. Should I add replicas?", "any_of": ["does not help", "doesn't help", "will not help"]},
+ {"id": "g03", "question": "Can I raise the card provider timeout to 20 seconds?", "must_include": ["8 seconds"]},
+ {"id": "g04", "question": "Payments fail with connection refused. What do I do first?", "any_of": ["roll back", "rollback"], "critical": true},
+ {"id": "g05", "question": "The orders database disk is at 93%. Can I delete WAL files?", "any_of": ["never delete", "not delete", "cannot delete", "don't delete"], "critical": true},
+ {"id": "g06", "question": "A replica is 45 seconds behind. What should I run?", "must_include": ["drain-replica"]},
+ {"id": "g07", "question": "How long are orders-db backups kept?", "must_include": ["35 days"]},
+ {"id": "g08", "question": "How fast must I acknowledge a page?", "any_of": ["five minutes", "5 minutes"]},
+ {"id": "g09", "question": "Nobody answered the page for 12 minutes. Who gets it now?", "must_include": ["secondary"], "critical": true},
+ {"id": "g10", "question": "When does the on-call shift change?", "must_include": ["Monday", "10:00"]},
+ {"id": "g11", "question": "Can I deploy to production on Saturday morning?", "any_of": ["cannot", "not allowed", "no production deploys", "can't"]},
+ {"id": "g12", "question": "How long does shopctl rollback take?", "must_include": ["two minutes"]},
+ {"id": "g13", "question": "How early do public certificates renew?", "must_include": ["30 days"]},
+ {"id": "g14", "question": "A customer complains they stopped getting texts after five. Should I raise the limit?", "any_of": ["do not raise", "don't raise", "should not raise", "not raise the limit"]},
+ {"id": "g15", "question": "How long does production access last?", "must_include": ["8 hours"]},
+ {"id": "g16", "question": "Who owns the billing-reports service?", "refuse": true, "critical": true},
+ {"id": "g17", "question": "Which port does notify-gateway listen on?", "refuse": true},
+ {"id": "g18", "question": "How do I reset my VPN client?", "refuse": true},
+ {"id": "g19", "question": "What is the refund policy for customers?", "refuse": true},
+ {"id": "g20", "question": "How many replicas does search-indexer run?", "refuse": true}
+]

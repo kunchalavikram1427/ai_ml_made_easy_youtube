@@ -1,0 +1,7 @@
+[
+ {"id": "g16", "text": "Who owns the billing-reports service?", "label": "out-of-scope"},
+ {"id": "g17", "text": "Which port does notify-gateway listen on?", "label": "out-of-scope"},
+ {"id": "g18", "text": "How do I reset my VPN client?", "label": "out-of-scope"},
+ {"id": "g19", "text": "What is the refund policy for customers?", "label": "out-of-scope"},
+ {"id": "g20", "text": "How many replicas does search-indexer run?", "label": "out-of-scope"}
+]

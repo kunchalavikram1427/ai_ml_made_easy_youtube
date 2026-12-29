@@ -1,0 +1,23 @@
+apiVersion: networking.k8s.io/v1
+kind: Ingress
+metadata:
+  name: dme-paths
+spec:
+  ingressClassName: contour
+  rules:
+    - http:
+        paths:
+          - path: /shop
+            pathType: Prefix
+            backend:
+              service:
+                name: shop
+                port:
+                  number: 80
+          - path: /blog
+            pathType: Prefix
+            backend:
+              service:
+                name: blog
+                port:
+                  number: 80

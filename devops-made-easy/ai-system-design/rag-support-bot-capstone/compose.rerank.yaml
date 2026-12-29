@@ -1,0 +1,7 @@
+# The re-ranker as its own service, next to compose.yaml. The app reaches it at http://rerank:8080.
+services:
+  rerank:
+    build: ./rerank
+    cpus: 1
+    environment:
+      RERANK_MODEL: ${RERANK_MODEL:-Xenova/ms-marco-MiniLM-L-6-v2}

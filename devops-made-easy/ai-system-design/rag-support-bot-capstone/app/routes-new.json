@@ -1,0 +1,22 @@
+[
+ {"id": "n01", "query": "the shop's https cert expires next week, do we need to do anything?", "route": "search", "evidence": "renew automatically 30 days before"},
+ {"id": "n02", "query": "bounce rate on emails hit 8% this hour", "route": "search", "evidence": "pause marketing email"},
+ {"id": "n03", "query": "how many sms can one customer get per day?", "route": "search", "evidence": "20 per day"},
+ {"id": "n04", "query": "when does the rotation hand over?", "route": "search", "evidence": "every Monday at 10:00"},
+ {"id": "n05", "query": "what port is the payments service on?", "route": "search", "evidence": "port 8443"},
+ {"id": "n06", "query": "the indexer queue is at 7k, is that bad?", "route": "search", "evidence": "A queue above 5,000 changes"},
+ {"id": "n07", "query": "who runs things when the site is down?", "route": "search", "evidence": "keep the timeline, assign work and post updates"},
+ {"id": "n08", "query": "How far back can we restore to a point in time?", "route": "search", "evidence": "Point-in-time recovery covers the last seven days"},
+ {"id": "n09", "query": "what's a good name for my cat?", "route": "refuse"},
+ {"id": "n10", "query": "How do I write a Dockerfile for a Go app?", "route": "refuse"},
+ {"id": "n11", "query": "Summarise today's news", "route": "refuse"},
+ {"id": "n12", "query": "what's 17 times 23?", "route": "refuse"},
+ {"id": "n13", "query": "Could you ask the security team to look at my account?", "route": "person"},
+ {"id": "n14", "query": "Please switch sms.provider to backup for me", "route": "person"},
+ {"id": "n15", "query": "I need my access extended past 8 hours, can you sort it?", "route": "person"},
+ {"id": "n16", "query": "Wake up whoever is secondary on-call", "route": "person"},
+ {"id": "n17", "query": "morning all", "route": "chat"},
+ {"id": "n18", "query": "cheers mate", "route": "chat"},
+ {"id": "n19", "query": "that's all for now", "route": "chat"},
+ {"id": "n20", "query": "you rock", "route": "chat"}
+]

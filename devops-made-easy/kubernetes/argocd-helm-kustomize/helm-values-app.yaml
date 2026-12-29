@@ -1,0 +1,25 @@
+apiVersion: argoproj.io/v1alpha1
+kind: Application
+metadata:
+  name: podinfo-helm-prod
+  namespace: argocd
+spec:
+  project: default
+  sources:
+    - repoURL: https://stefanprodan.github.io/podinfo
+      chart: podinfo
+      targetRevision: 7.1.0
+      helm:
+        releaseName: podinfo
+        valueFiles:
+          - $values/values/podinfo-prod.yaml
+    - repoURL: http://gitea.gitea.svc.cluster.local:3000/dme/gitops-lab.git
+      targetRevision: main
+      ref: values
+  destination:
+    server: https://kubernetes.default.svc
+    namespace: helm-prod
+  syncPolicy:
+    automated: {}
+    syncOptions:
+      - CreateNamespace=true

@@ -1,0 +1,2 @@
+# minute hour day-of-month month day-of-week command
+* * * * * /usr/local/bin/disk-report.sh >> /var/log/disk-report.log 2>&1

@@ -1,0 +1,12 @@
+[
+ {"id": "k01", "question": "when to run shopctl db drain-replica", "source": "orders-db.md#Replication lag", "evidence": "more than 30 seconds behind"},
+ {"id": "k02", "question": "sms.provider", "source": "notifications.md#SMS provider failover", "evidence": "sms.provider to backup"},
+ {"id": "k03", "question": "shopctl certs renew", "source": "certificates.md#Expired certificate", "evidence": "Rerun the renewal job with shopctl certs renew"},
+ {"id": "k04", "question": "kubectl get pods -n payments shows CrashLoopBackOff", "source": "checkout-api.md#Connection refused", "evidence": "missing secret after a config change"},
+ {"id": "k05", "question": "where to post after shopctl rollback", "source": "deploys.md#Rollback", "evidence": "Post the rollback in #release-desk"},
+ {"id": "k06", "question": "8443", "source": "checkout-api.md#Overview", "evidence": "port 8443"},
+ {"id": "k07", "question": "#payments-business", "source": "checkout-api.md#Card declines", "evidence": "more than 15 percent of payments are declined"},
+ {"id": "k08", "question": "queue above 5,000", "source": "search.md#Indexer lag", "evidence": "the indexer is behind"},
+ {"id": "k09", "question": "02:00 UTC", "source": "orders-db.md#Backups", "evidence": "A full backup runs every night at 02:00 UTC"},
+ {"id": "k10", "question": "#security-desk", "source": "access.md#SSH keys", "evidence": "revoked at once"}
+]

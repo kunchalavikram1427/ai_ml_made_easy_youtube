@@ -1,0 +1,9 @@
+FROM golang:1.27 AS build
+WORKDIR /src
+COPY go.mod ./
+COPY *.go ./
+RUN go build -o /out/hello .
+
+FROM scratch
+COPY --from=build /out/hello /hello
+ENTRYPOINT ["/hello"]

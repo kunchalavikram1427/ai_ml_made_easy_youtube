@@ -1,0 +1,7 @@
+data:
+  policy.default: ""
+  policy.csv: |
+    p, role:team-a-developer, applications, get, team-a/*, allow
+    p, role:team-a-developer, applications, sync, team-a/*, allow
+    p, role:team-a-developer, projects, get, team-a, allow
+    g, alice, role:team-a-developer

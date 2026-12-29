@@ -53,3 +53,7 @@ courses/
 2. Open the course README for the full module list and lesson links
 3. Follow along with the YouTube videos at your own pace
 4. Each lesson includes written notes you can reference anytime
+
+## DevOps Made Easy guide code
+
+The [`devops-made-easy/`](devops-made-easy/) folder holds the example code for the tested guides on [DevOps Made Easy](https://www.devopsmadeeasy.dev): one folder per guide, grouped by topic.

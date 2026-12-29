@@ -1,0 +1,12 @@
+apiVersion: v1
+kind: Pod
+metadata:
+  name: api-client
+  namespace: dme-rbac
+spec:
+  serviceAccountName: pod-lister
+  restartPolicy: Never
+  containers:
+    - name: kubectl
+      image: registry.k8s.io/kubectl:v1.38.0
+      args: ["get", "pods"]

@@ -1,0 +1,7 @@
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: web-settings
+  namespace: dme-dev
+data:
+  LOG_LEVEL: debug

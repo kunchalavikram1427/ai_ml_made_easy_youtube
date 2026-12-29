@@ -1,0 +1,3 @@
+replicaCount: 3
+ui:
+  message: "Values file from Git"

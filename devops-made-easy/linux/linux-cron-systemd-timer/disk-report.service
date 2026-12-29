@@ -1,0 +1,6 @@
+[Unit]
+Description=Write one disk usage line
+
+[Service]
+Type=oneshot
+ExecStart=/usr/local/bin/disk-report.sh

@@ -1,0 +1,12 @@
+name: dme-docker-env
+
+services:
+  app:
+    image: alpine:${ALPINE_TAG:-3.25}
+    command: ["sh", "-c", "env | grep -E '^(GREETING|LOG_LEVEL|APP_NAME|APP_PORT)=' | sort"]
+    env_file:
+      - app.env
+    environment:
+      GREETING: ${GREETING:-Hello}
+      LOG_LEVEL: ${LOG_LEVEL:?set LOG_LEVEL in .env}
+      APP_PORT: ${APP_PORT:-3000}

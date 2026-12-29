@@ -1,0 +1,26 @@
+name: dme-docker-compose
+
+services:
+  web:
+    build: .
+    ports:
+      - "127.0.0.1:8080:3000"
+    environment:
+      PGHOST: db
+      PGUSER: app
+      PGDATABASE: visits
+      PGPASSWORD: ${POSTGRES_PASSWORD:?set POSTGRES_PASSWORD in .env}
+    depends_on:
+      - db
+
+  db:
+    image: postgres:19-alpine
+    environment:
+      POSTGRES_USER: app
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?set POSTGRES_PASSWORD in .env}
+      POSTGRES_DB: visits
+    volumes:
+      - db-data:/var/lib/postgresql
+
+volumes:
+  db-data:

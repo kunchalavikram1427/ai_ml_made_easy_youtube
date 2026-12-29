@@ -1,0 +1,14 @@
+[
+ {"message": "checkout keeps returning 502s since the release", "route": "search", "query": "checkout-api errors after release"},
+ {"message": "What is the best laptop for programming?", "route": "refuse", "query": "best laptop"},
+ {"message": "Please give me admin rights on the flag service", "route": "person", "query": "admin rights flag service"},
+ {"message": "hello there", "route": "chat", "query": "hello"},
+ {"message": "How do I configure Redis persistence?", "route": "refuse", "query": "Redis persistence"},
+ {"message": "Who approves a new feature flag?", "route": "search", "query": "feature flag approval owner"},
+ {"message": "meh, orders-db slow log is full again", "route": "search", "query": "orders-db slow queries"},
+ {"message": "Can you call the secondary on-call for me?", "route": "person", "query": "call secondary on-call"},
+ {"message": "great, thank you!", "route": "chat", "query": "thank you"},
+ {"message": "Can I take a day off after a weekend on call?", "route": "search", "query": "on-call time off after shift"},
+ {"message": "Write a limerick about the on-call rota", "route": "refuse", "query": "limerick"},
+ {"message": "Who owns the notifications service?", "route": "search", "query": "notifications service owner"}
+]

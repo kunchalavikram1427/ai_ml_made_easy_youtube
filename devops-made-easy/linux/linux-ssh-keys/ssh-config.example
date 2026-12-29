@@ -1,0 +1,8 @@
+# ~/.ssh/config entry used in the DevOps Made Easy guide "Set up SSH keys and fix Permission denied (publickey)".
+# Copy it to ~/.ssh/config and run: chmod 600 ~/.ssh/config
+Host dme-server
+    HostName dme-linux-ssh-server
+    User deploy
+    Port 22
+    IdentityFile ~/.ssh/id_ed25519
+    IdentitiesOnly yes

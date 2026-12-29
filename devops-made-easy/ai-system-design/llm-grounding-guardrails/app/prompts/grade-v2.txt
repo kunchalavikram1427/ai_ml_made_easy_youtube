@@ -1,0 +1,1 @@
+Does the runbook chunk support the answer? Reply supported true if the answer says the same as the chunk, even in other words. Reply supported false if the answer contradicts the chunk or gives a number, name, channel or command that the chunk does not contain.

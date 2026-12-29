@@ -1,0 +1,20 @@
+apiVersion: argoproj.io/v1alpha1
+kind: AppProject
+metadata:
+  name: team-a
+  namespace: argocd
+spec:
+  description: Apps that team A deploys
+  sourceRepos:
+    - http://gitea.gitea.svc.cluster.local:3000/dme/gitops-lab.git
+  destinations:
+    - server: https://kubernetes.default.svc
+      namespace: team-a
+  clusterResourceWhitelist: []
+  namespaceResourceWhitelist:
+    - group: apps
+      kind: Deployment
+    - group: ""
+      kind: Service
+    - group: ""
+      kind: ConfigMap
